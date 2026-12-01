@@ -11,10 +11,9 @@
 :root{--bg:#eaf6ff;--card:#fff;--ink:#0b1526;--mut:#5d6f8a;--line:#d6e9f8;--blue:#0066cc;--blue2:#0052a3;--cyan:#00b8d9;--soft:#e2f5ff;--field:#f7fcff;--note-bg:#fff8e1;--note-line:#f0c36d;color-scheme:light}
 [data-theme="night"]{--bg:#0a101e;--card:#131c2f;--ink:#f3f8ff;--mut:#a7bad6;--line:#263a5c;--blue:#2fd4d9;--blue2:#7fd4ea;--cyan:#ff4d8d;--soft:#1b2a47;--field:#0d1729;--note-bg:#1b2a47;--note-line:#263a5c;color-scheme:dark}
 [data-theme="neon"]{--bg:#05060f;--card:#0a1024;--ink:#eefaff;--mut:#93aee0;--line:#1d3a6e;--blue:#00e5ff;--blue2:#8ef4ff;--cyan:#ff3df0;--soft:#0d2149;--field:#060a1a;--note-bg:#0d2149;--note-line:#1d3a6e;color-scheme:dark}
-[data-theme="glassy"]{--bg:#eaf6ff;--card:rgba(255,255,255,.85);--ink:#0b1526;--mut:#5d6f8a;--line:rgba(2,132,199,.28);--blue:#1565c0;--blue2:#1e88e5;--cyan:#00b8d9;--soft:rgba(255,255,255,.55);--field:rgba(255,255,255,.75);--note-bg:rgba(255,255,255,.6);--note-line:rgba(2,132,199,.25);color-scheme:light}
-/* Glassy theme (glassmorphism, default 2026-11-06; LIGHT KBZ Pay style from 2026-11-06 ~02:20): matches the main site. */
-[data-theme="glassy"] body{background:radial-gradient(700px 380px at 85% -5%,rgba(0,184,217,.28),transparent 60%),radial-gradient(640px 400px at 5% 30%,rgba(68,138,255,.24),transparent 60%),radial-gradient(600px 420px at 50% 110%,rgba(255,77,141,.18),transparent 60%),linear-gradient(180deg,#eaf6ff 0%,#d6efff 55%,#eaf6ff 100%);background-attachment:fixed}
-[data-theme="glassy"] .seg,[data-theme="glassy"] .note,[data-theme="glassy"] textarea,[data-theme="glassy"] button{backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.75)}
+[data-theme="christmas"]{--bg:#0b2e25;--card:rgba(16,58,44,.85);--ink:#fff8ec;--mut:#c8e6c9;--line:rgba(255,215,64,.30);--blue:#ffd740;--blue2:#ffe082;--cyan:#ff5252;--soft:rgba(255,215,64,.12);--field:rgba(10,38,31,.88);--note-bg:rgba(255,215,64,.12);--note-line:rgba(255,215,64,.35);color-scheme:dark}
+/* Christmas theme (December 2026 default, user order 2026-12-01 — replaces Bubble/Glassy): matches the main site. */
+[data-theme="christmas"] body{background:radial-gradient(700px 380px at 85% -5%,rgba(255,215,64,.16),transparent 60%),radial-gradient(640px 400px at 5% 30%,rgba(79,217,100,.20),transparent 60%),radial-gradient(600px 420px at 50% 110%,rgba(255,82,82,.14),transparent 60%),linear-gradient(180deg,#0b2e25 0%,#0f3d2e 55%,#0b2e25 100%);background-attachment:fixed}
 body{font-family:system-ui,sans-serif;max-width:900px;margin:0 auto;padding:16px;line-height:1.6;background:var(--card);color:var(--ink)}
 h1{font-size:22px} h2{font-size:18px;margin-top:28px}
 .seg{border:1px solid var(--line);background:var(--field);border-radius:10px;padding:12px;margin:10px 0}
@@ -27,7 +26,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .topbar a{color:var(--blue2);text-decoration:none;font-weight:700}
 small{color:var(--mut)}
 </style>
-<script>(function(){try{var t=localStorage.getItem('csmm-theme');if(t==='night'||t==='neon'||t==='glassy')document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+<script>(function(){try{var t=localStorage.getItem('csmm-theme');if(t==='night'||t==='neon'||t==='christmas')document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
 <!-- Document parsers (CDN, only used when a file is uploaded) -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" integrity="sha384-+mbV2IY1Zk/X1p/nWllGySJSUN8uMs+gUAN10Or95UBH0fpj6GfKgPmgC5EXieXG" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" integrity="sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e" crossorigin="anonymous"></script>
@@ -302,7 +301,7 @@ window.addEventListener('message',function(e){
     fastUrlVal=e.data.fastUrl||'';
     try{ if(fastUrlVal) localStorage.setItem('cyborgmm-fast-url',fastUrlVal); else localStorage.removeItem('cyborgmm-fast-url'); }catch(e){}
   }
-  if(e.data&&e.data.type==='mvTheme'){var t=e.data.theme;document.documentElement.setAttribute('data-theme',(t==='night'||t==='neon'||t==='glassy')?t:(t==='tazaungdaing'?'night':'day'));}
+  if(e.data&&e.data.type==='mvTheme'){var t=e.data.theme;document.documentElement.setAttribute('data-theme',(t==='night'||t==='neon'||t==='christmas')?t:(t==='tazaungdaing'?'night':'day'));}
 });
 function askTheme(){ if(window.parent!==window) window.parent.postMessage({type:'mvNeedTheme'},'*'); }
 askRoute(); setTimeout(askRoute,1000); askTheme();
