@@ -441,12 +441,13 @@ nav button.on{background:var(--grad);color:#fff;box-shadow:0 8px 20px rgba(255,7
 /* Tree base — shared by the fixed overlay tree (desktop) and the in-flow hero tree (mobile/tablet) */
 [data-theme="christmas"] .xmastree{position:relative;width:150px;height:208px}
 [data-theme="christmas"] #festive .xmastree{position:absolute;left:16px;bottom:0}
-/* Bottom trees + middle gift clusters (user order 2026-12-01): bottom-left (existing) + bottom-center + bottom-right + gift clusters at middle-left/right — desktop only; the mobile media query below hides all fixed decorations */
-[data-theme="christmas"] #festive .xmastree.bc{left:calc(50% - 305px);bottom:0;transform:translateX(-50%) scale(.55);transform-origin:bottom center}
+/* Bottom trees — EVEN spacing (user order 2026-12-01: the 5 trees were clustered in pairs with a big gap in the middle). Centres 90 / 305 / 520 / 780 / 1010 — pitches 215 / 215 / 260 / 230. The middle pitch is 260, not 230: bc MUST stay left of x525 and bg2 right of x775, or they cover the studio screen's centred "CSMM TTS Studio" band heading (x540-760, y868-886 in the initial studio view) — bc at the even 550 covered its "C". bl left edge 16px; br right edge ≤1060 so the Customer Service button stays clear. Desktop only; the mobile media query below hides all fixed decorations */
+/* bc + bg2 are shrunk to scale .27 — they sit under the CENTRED text (language-card heading y771-801 + subtext y819-836, footer copyright y789-801), so a full-size tree there would cover text. At .27 their star tops sit at y~840, just below the subtext bottom (836). bg1 (.5) and br (.66) keep their sizes: their x-ranges clear the centred text. */
+[data-theme="christmas"] #festive .xmastree.bc{left:520px;bottom:0;transform:translateX(-50%) scale(.27);transform-origin:bottom center}
 [data-theme="christmas"] #festive .xmastree.br{left:auto;right:220px;bottom:0;transform:scale(.66);transform-origin:bottom right}
-/* Two extra bottom trees in the gaps (user order 2026-12-01): gap centres ~19% and ~69% — the literal 25%/75% spots collide with the centre/right trees, so they sit at the actual gap centres. Footer clearance (measured 2026-12-01): bc shifted left so its top clears the copyright line (starts x~362); bg2 at .4 so its top stays below the copyright glyphs; bg1 nudged left for spacing. */
-[data-theme="christmas"] #festive .xmastree.bg1{left:240px;bottom:0;transform:translateX(-50%) scale(.5);transform-origin:bottom center}
-[data-theme="christmas"] #festive .xmastree.bg2{left:880px;bottom:0;transform:translateX(-50%) scale(.4);transform-origin:bottom center}
+/* Gap trees at the even-spacing positions (user order 2026-12-01) */
+[data-theme="christmas"] #festive .xmastree.bg1{left:305px;bottom:0;transform:translateX(-50%) scale(.5);transform-origin:bottom center}
+[data-theme="christmas"] #festive .xmastree.bg2{left:780px;bottom:0;transform:translateX(-50%) scale(.27);transform-origin:bottom center}
 /* Gift cluster — small tree + 3 CSS gift boxes (red/gold, ribbon + bow), fixed at the middle page margins */
 [data-theme="christmas"] #festive .giftcluster{position:absolute;width:92px;height:130px;pointer-events:none}
 [data-theme="christmas"] #festive .giftcluster.gl{left:4px;top:44%;transform:translateY(-50%)}
