@@ -442,8 +442,8 @@ nav button.on{background:var(--grad);color:#fff;box-shadow:0 8px 20px rgba(255,7
 [data-theme="christmas"] .xmastree{position:relative;width:150px;height:208px}
 [data-theme="christmas"] #festive .xmastree{position:absolute;left:16px;bottom:0}
 /* Five-tree layout (user order 2026-12-01): bottom-left (existing) + bottom-center + bottom-right + middle-left + middle-right — desktop only; the mobile media query below hides all fixed trees */
-[data-theme="christmas"] #festive .xmastree.bc{left:50%;bottom:0;transform:translateX(-50%) scale(.38);transform-origin:bottom center}
-[data-theme="christmas"] #festive .xmastree.br{left:auto;right:16px;bottom:0;transform:scale(.66);transform-origin:bottom right}
+[data-theme="christmas"] #festive .xmastree.bc{left:calc(50% - 260px);bottom:0;transform:translateX(-50%) scale(.55);transform-origin:bottom center}
+[data-theme="christmas"] #festive .xmastree.br{left:auto;right:220px;bottom:0;transform:scale(.66);transform-origin:bottom right}
 [data-theme="christmas"] #festive .xmastree.ml{left:6px;top:44%;bottom:auto;transform:translateY(-50%) scale(.55);transform-origin:left center}
 [data-theme="christmas"] #festive .xmastree.mr{left:auto;right:6px;top:44%;bottom:auto;transform:translateY(-50%) scale(.55);transform-origin:right center}
 [data-theme="christmas"] .xmastree-hero{display:none}
