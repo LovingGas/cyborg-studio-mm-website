@@ -891,6 +891,9 @@ nav button.on{background:var(--grad);color:#fff;box-shadow:0 8px 20px rgba(255,7
   function recapOpenFromHash(){ if(location.hash==='#recap'){ if(typeof show==='function') show('recap'); try{history.replaceState(null,'',location.pathname+location.search);}catch(e){} } }
   window.addEventListener('hashchange',recapOpenFromHash);
   window.addEventListener('load',recapOpenFromHash);
+  function downloadsOpenFromHash(){ if(location.hash==='#downloads'){ if(typeof show==='function') show('downloads'); try{history.replaceState(null,'','/downloads');}catch(e){} } }
+  window.addEventListener('hashchange',downloadsOpenFromHash);
+  window.addEventListener('load',downloadsOpenFromHash);
   </script>
   <div class="tts-grid">
     <div>
