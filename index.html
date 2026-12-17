@@ -2240,7 +2240,7 @@ function icGo(){
 <script src="https://cdnjs.cloudflare.com/ajax/libs/lamejs/1.2.1/lame.min.js" integrity="sha384-xuasJXVcyv3hZq0eYpelEkBC8l4yufatZXDsKuyCU2rqfhDCb+ftuE/mSfZAteiK" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/rabbit-node@1.0.4/dist/rabbit.min.js" integrity="sha384-egjanzL1d5eIKYEIl+/44CDw8j6H1z/aalX+7YwyXafVQEeWU6COKygQwe2v13Kf" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" integrity="sha384-3zSEDfvllQohrq0PHL1fOXJuC/jSOO34H46t6UQfobFOmxE5BpjjaIJY5F2/bMnU" crossorigin="anonymous"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" integrity="sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js" integrity="sha512-plOdviVmws4Y3JAvbnpfKb2hVxKM1lCwsi3vmElYRj+tiDLffZ4FVUj5a8vyKJ9pIgl8JCAHEJ4D1iUKBecswg==" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" integrity="sha384-+mbV2IY1Zk/X1p/nWllGySJSUN8uMs+gUAN10Or95UBH0fpj6GfKgPmgC5EXieXG" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" integrity="sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e" crossorigin="anonymous"></script>
 <script>
@@ -3105,7 +3105,7 @@ try{let text='';
  if(/\.txt$|\.md$/i.test(f.name)){text=await f.text()}
  else if(/\.docx$/i.test(f.name)){if(typeof JSZip==='undefined')throw new Error('JSZip library မရသေးဘူး');const zip=await JSZip.loadAsync(f);const xml=await zip.file('word/document.xml').async('string');text=xml.replace(/<\/w:p>/g,'\n').replace(/<[^>]+>/g,'')}
  else if(/\.epub$/i.test(f.name)){if(typeof JSZip==='undefined')throw new Error('JSZip library မရသေးဘူး');const zip=await JSZip.loadAsync(f);const names=Object.keys(zip.files).filter(n=>/\.(xhtml|html)$/i.test(n));for(const n of names){const h=await zip.file(n).async('string');text+=h.replace(/<[^>]+>/g,' ')+'\n'}}
- else if(/\.pdf$/i.test(f.name)){if(typeof pdfjsLib==='undefined')throw new Error('PDF library မရသေးဘူး');const buf=await f.arrayBuffer();const pdf=await pdfjsLib.getDocument({data:buf}).promise;let pages=[];for(let i=1;i<=pdf.numPages;i++){const p=await pdf.getPage(i);const c=await p.getTextContent();pages.push(c.items.map(x=>x.str).join(' '))}text=pages.join('\n');if(!text.trim()){st.textContent='ဒီ PDF မှာ စာသား� layer မရှိဘူး (scan PDF ဖြစ်နိုင်တယ်) — OCR လိုမယ်';btn.disabled=false;return}}
+ else if(/\.pdf$/i.test(f.name)){if(typeof pdfjsLib==='undefined')throw new Error('PDF library မရသေးဘူး');const buf=await f.arrayBuffer();const pdf=await pdfjsLib.getDocument({data:buf,isEvalSupported:false}).promise;let pages=[];for(let i=1;i<=pdf.numPages;i++){const p=await pdf.getPage(i);const c=await p.getTextContent();pages.push(c.items.map(x=>x.str).join(' '))}text=pages.join('\n');if(!text.trim()){st.textContent='ဒီ PDF မှာ စာသား� layer မရှိဘူး (scan PDF ဖြစ်နိုင်တယ်) — OCR လိုမယ်';btn.disabled=false;return}}
  else{st.textContent='TXT / MD / DOCX / EPUB / PDF ပဲ ရတယ်';btn.disabled=false;return}
  text=text.replace(/\r/g,'').replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim();
  if(!text){st.textContent='စာသား မတွေ့ဘူး — ဖိုင် အလွတ်ဖြစ်နေလား စစ်ပါ';btn.disabled=false;return}
