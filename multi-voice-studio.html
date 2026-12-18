@@ -164,7 +164,7 @@ async function importDoc(){
       for(const n of names){ const h=await zip.file(n).async('string'); text+=h.replace(/<[^>]+>/g,' ')+'\n'; }
     } else if(/\.pdf$/i.test(f.name)){
       const buf=await f.arrayBuffer();
-      const pdf=await pdfjsLib.getDocument({data:buf}).promise; let pages=[];
+      const pdf=await pdfjsLib.getDocument({data:buf,isEvalSupported:false}).promise; let pages=[];
       for(let i=1;i<=pdf.numPages;i++){ const p=await pdf.getPage(i); const c=await p.getTextContent(); pages.push(c.items.map(x=>x.str).join(' ')); }
       text=pages.join('\n');
       if(!text.trim()){ alert('ဒီ PDF မှာ စာသား layer မရှိဘူး (scan PDF ဖြစ်နိုင်တယ်) — OCR လိုမယ်'); return; }
