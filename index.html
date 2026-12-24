@@ -509,7 +509,8 @@ nav button.on{background:var(--grad);color:#fff;box-shadow:0 8px 20px rgba(255,7
   <nav>
     <button class="on hideM" onclick="show('home',this)">Home</button>
     <button class="hideM" onclick="show('studio',this)">CyborgMM TTS Voices</button>
-    <button class="hideM" onclick="show('recap',this)">Recap App</button>
+    <!-- Recap App menu HIDDEN 2026-12-25 (user order) -->
+    <button class="hideM" style="display:none" onclick="show('recap',this)">Recap App</button>
     <!-- GUIDE NAV HIDDEN 2026-11-15 (user order: hide Recap manual until Windows + APK final; restore then)
     <button class="hideM" onclick="show('guide',this)">📖 Guide</button>
     -->
@@ -533,7 +534,7 @@ nav button.on{background:var(--grad);color:#fff;box-shadow:0 8px 20px rgba(255,7
       <span class="badge">✦ Cyborg Studio MM · Myanmar Software Studio</span>
       <div class="hbtns">
         <button class="btn btn-cyan" onclick="show('studio')" data-en="Open CyborgMM Voice Studio">CyborgMM Voice Studio ဖွင့်မယ်</button>
-        <button class="btn btn-ghost" onclick="show('pos')" data-en="View CyborgMM POS →">CyborgMM POS ကြည့်မယ် →</button>
+        <button class="btn btn-ghost" onclick="show('downloads')" data-en="⬇ Free APK Downloads">⬇ အခမဲ့ APK Downloads</button>
       </div>
       <div class="stats">
         <div><b>24+</b><span data-en="POS shop types">POS ဆိုင်အမျိုးအစား</span></div>
@@ -551,6 +552,32 @@ nav button.on{background:var(--grad);color:#fff;box-shadow:0 8px 20px rgba(255,7
       <div class="prow" style="cursor:pointer" onclick="show('mgmt')"><div class="play">🧰</div><div><b>Management Tools</b><span>Management Tools</span></div><span class="tag">/management</span></div>
     </div>
   </div>
+
+
+  <section class="blk">
+    <div class="sec-h" data-en="📱 Free Android Apps">📱 အခမဲ့ Android Apps</div>
+    <div class="sec-s" data-en="Download the APK and install it on your phone. Install with Play Protect turned on — no malicious code or malware, safe to use with confidence.">APK download ဆွဲပြီး ဖုန်းမှာ install လုပ်ပါ ခင်ဗျာ။ Play Protect On ထားပြီး install လုပ်ပါ — malicious/malware မပါဝင်ပါ၊ စိတ်ချစွာ သုံးနိုင်ပါတယ်။</div>
+    <div class="prodgrid">
+      <div class="prodcard" style="background:linear-gradient(160deg,#052e22,#0a5c3f);border:1px solid #22c55e">
+        <img src="images/csmm-teacher-icon.png" alt="CSMM Teacher icon" width="64" height="64" style="border-radius:14px">
+        <h3>🎓 CSMM Teacher</h3>
+        <p><b style="color:#4ade80">FREE · v1.0.0 · 62.8 MB</b><br><span data-en="For Myanmar school teachers — timetable, homework, marks, report cards. Works offline.">မြန်မာ ဆရာ၊ ဆရာမများအတွက် — အချိန်ဇယား၊ အိမ်စာ၊ အမှတ်၊ Report Card။ Offline သုံးနိုင်ပါတယ်။</span></p>
+        <a class="btn" style="background:linear-gradient(90deg,#16a34a,#14b8a6);color:#fff;width:100%;justify-content:center;text-decoration:none" href="https://downloads.cyborgstudiomm.com/CSMM-Teacher-v1.0.0.apk" download data-en="⬇ Download APK">⬇ APK Download ဆွဲမယ်</a>
+      </div>
+      <div class="prodcard" style="background:linear-gradient(160deg,#2a0670,#3d0a63);border:1px solid #ff4d8d">
+        <img src="images/csmm-voices-icon.png" alt="CSMM Voices icon" width="64" height="64" style="border-radius:14px">
+        <h3>🎙️ CSMM Voices</h3>
+        <p><b style="color:#ff8fbf">NEW · v1.0.0 · 68.2 MB · RAM 8 GB+</b><br><span data-en="31 Myanmar voices, fully offline on your phone. VoxCPM2 GGUF, CPU only.">မြန်မာအသံ ၃၁ မျိုး၊ ဖုန်းထဲမှာပဲ Offline အသံထုတ်နိုင်ပါတယ်။ VoxCPM2 GGUF · CPU Only။</span></p>
+        <a class="btn" style="background:linear-gradient(90deg,#00b8d9,#448aff,#ff4d8d);color:#fff;width:100%;justify-content:center;text-decoration:none" href="https://downloads.cyborgstudiomm.com/CSMM-Voices-v1.0.0.apk" download data-en="⬇ Download APK">⬇ APK Download ဆွဲမယ်</a>
+      </div>
+      <div class="prodcard" style="background:linear-gradient(160deg,#111138,#1e1b4b);border:1px solid #6366f1">
+        <img src="images/csmm-university-icon.png" alt="CSMM University icon" width="64" height="64" style="border-radius:14px">
+        <h3>🏫 CSMM University</h3>
+        <p><b style="color:#a5b4fc">FREE · v1.0.0 · 61.7 MB</b><br><span data-en="For Myanmar university lecturers — courses, students, attendance, GPA/CGPA, PDF and Excel.">တက္ကသိုလ် ဆရာ၊ ဆရာမများအတွက် — ဘာသာရပ်၊ ကျောင်းသား၊ တက်ရောက်မှု၊ GPA/CGPA၊ PDF + Excel။</span></p>
+        <button class="btn" style="background:linear-gradient(90deg,#4f46e5,#2563eb);color:#fff;width:100%;justify-content:center" onclick="show('downloads')" data-en="⬇ Download APK — Coming Soon">⬇ APK Download — မကြာမီ</button>
+      </div>
+    </div>
+  </section>
 
   <div class="card" style="margin-top:14px;background:linear-gradient(135deg,#0a3d2a,#0e2a1e);border:1px solid #ffc850;cursor:pointer" onclick="show('tts')">
       <div style="text-align:center;padding:6px 0 2px">
@@ -1183,7 +1210,7 @@ nav button.on{background:var(--grad);color:#fff;box-shadow:0 8px 20px rgba(255,7
       <h1><span class="grad">Downloads</span></h1>
       <p data-en="Cyborg Studio MM Android apps — download the APK and install it on your phone.">Cyborg Studio MM Android app များ — APK download ဆွဲပြီး ဖုန်းမှာ install လုပ်ပါ ခင်ဗျာ။</p>
     </div>
-    <div class="player">
+    <div class="player" style="background:linear-gradient(160deg,#052e22,#0a4d36);border:1px solid #22c55e">
       <div class="ttl"><span>CSMM Teacher</span><span class="pill" data-en="FREE">အခမဲ့</span></div>
       <div style="display:flex;gap:14px;align-items:center;margin-top:14px">
         <img src="images/csmm-teacher-icon.png" alt="CSMM Teacher icon" width="72" height="72" style="border-radius:16px;flex:none">
@@ -1193,6 +1220,7 @@ nav button.on{background:var(--grad);color:#fff;box-shadow:0 8px 20px rgba(255,7
         </div>
       </div>
       <p style="color:#e0f2fe;font-size:15px;margin-top:14px;line-height:1.8" data-en="A free app for Myanmar teachers — timetable, homework, marks and report cards, with class and school alerts. Works offline, no internet needed.">မြန်မာနိုင်ငံက ဆရာ၊ ဆရာမများ အားလုံး အခမဲ့ အသုံးပြုနိုင်ပါသည် — အချိန်ဇယား၊ အိမ်စာ၊ အမှတ်၊ Report Card နဲ့ သတိပေးချက်များ ပါပါတယ်။ Internet မလိုဘဲ offline သုံးနိုင်ပါတယ် ခင်ဗျာ။</p>
+      <a href="images/csmm-teacher-poster.jpg" target="_blank" rel="noopener" style="display:block;max-width:380px;margin:16px auto 0"><img src="images/csmm-teacher-poster.jpg" alt="CSMM Teacher poster" loading="lazy" style="width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:14px;display:block"></a>
       <div style="color:#e0f2fe;font-size:14.5px;font-weight:700;margin-top:16px" data-en="Features">ပါဝင်တဲ့ Features များ</div>
       <ul style="color:#e0f2fe;font-size:14px;margin:8px 0 0;padding-left:20px;line-height:1.9">
         <li data-en="Student list by class and subject, with attendance records (present / absent / leave)">ကျောင်းသားဦးရေ၊ အတန်း/ဘာသာရပ်အလိုက် စာရင်းသွင်းနိုင်သည်၊ ကျောင်းတက်မှတ်တမ်း (ရောက်ရှိ / ပျက် / ခွင့်)</li>
@@ -1206,7 +1234,7 @@ nav button.on{background:var(--grad);color:#fff;box-shadow:0 8px 20px rgba(255,7
       <a class="btn btn-cyan" style="margin-top:16px;width:100%;justify-content:center;text-decoration:none" href="https://downloads.cyborgstudiomm.com/CSMM-Teacher-v1.0.0.apk" download data-en="📥 Download CSMM Teacher v1.0.0 (62.8 MB)">📥 CSMM Teacher v1.0.0 Download ဆွဲမယ် (62.8 MB)</a>
       <p style="color:#bae6fd;font-size:13.5px;margin-top:12px;line-height:1.8" data-en="🛡️ Please install with Play Protect turned on. You can also scan it via the Play Store — it contains no malicious code or malware. Safe to use with confidence.">🛡️ Play Protect ကို On ထားပြီး install လုပ်ပါ ခင်ဗျာ။ Play Store ကနေ scan စစ်ကြည့်လို့လည်း ရပါတယ် — malicious/malware မပါဝင်ပါ။ စိတ်ချစွာ အသုံးပြုနိုင်ပါတယ်။</p>
     </div>
-    <div class="player" style="margin-top:22px">
+    <div class="player" style="margin-top:22px;background:linear-gradient(160deg,#2a0670,#3d0a63);border:1px solid #ff4d8d">
       <div class="ttl"><span>CSMM Voices</span><span class="pill" data-en="OFFLINE">Offline</span></div>
       <div style="display:flex;gap:14px;align-items:center;margin-top:14px">
         <img src="images/csmm-voices-icon.png" alt="CSMM Voices icon" width="72" height="72" style="border-radius:16px;flex:none">
